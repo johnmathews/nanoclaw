@@ -14,7 +14,8 @@ import type { Migration } from './index.js';
  * NAME IS LOAD-BEARING — see migration 026's header.
  */
 export const migration028: Migration = {
-  version: 28,
+  // Fork band (1001+): sorts after every upstream migration; identity is `name`.
+  version: 1003,
   name: 'container-config-env',
   async up(db) {
     await db.exec(`ALTER TABLE container_configs ADD COLUMN env TEXT NOT NULL DEFAULT '{}';`);

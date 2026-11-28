@@ -16,7 +16,8 @@ import type { Migration } from './index.js';
  * See .nanoclaw-migrations/index.md §1.11.
  */
 export const migration026: Migration = {
-  version: 26,
+  // Fork band (1001+): sorts after every upstream migration; identity is `name`.
+  version: 1001,
   name: 'reply-mode',
   async up(db) {
     await db.exec(`ALTER TABLE messaging_groups ADD COLUMN reply_mode TEXT NOT NULL DEFAULT 'thread';`);

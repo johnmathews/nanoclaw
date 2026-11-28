@@ -4,7 +4,7 @@
  *
  * - Filtered commands: dropped silently (never reach the container)
  * - Admin commands: checked against user_roles; denied senders get a
- *   "Permission denied" response written directly to messages_out
+ *   "Permission denied" reply sent straight to the chat by the router
  * - Host-responder commands: answered by the host itself, never reaching the
  *   container (fork feature — /status and /usage read host runtime state the
  *   container cannot see). Admin-gated like any admin command.

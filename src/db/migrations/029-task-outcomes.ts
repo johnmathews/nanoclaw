@@ -21,7 +21,8 @@ import type { Migration } from './index.js';
  * NAME IS LOAD-BEARING — see migration 026's header.
  */
 export const migration029: Migration = {
-  version: 29,
+  // Fork band (1001+): sorts after every upstream migration; identity is `name`.
+  version: 1004,
   name: 'task-outcomes',
   async up(db) {
     await db.exec(`
