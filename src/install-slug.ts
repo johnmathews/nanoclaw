@@ -27,14 +27,21 @@ export function getInstallSlug(projectRoot: string = process.cwd()): string {
   return createHash('sha1').update(projectRoot).digest('hex').slice(0, 8);
 }
 
+/**
+ * Name prefixes setup gives this install's service. Fork §6.3: no `-v2-` infix.
+ * peer-cleanup reads these, so it recognises the names this fork writes.
+ */
+export const LAUNCHD_LABEL_PREFIX = 'com.nanoclaw-';
+export const SYSTEMD_UNIT_PREFIX = 'nanoclaw-';
+
 /** launchd Label + plist basename. e.g. `com.nanoclaw-ab12cd34`. */
 export function getLaunchdLabel(projectRoot?: string): string {
-  return `com.nanoclaw-${getInstallSlug(projectRoot)}`;
+  return `${LAUNCHD_LABEL_PREFIX}${getInstallSlug(projectRoot)}`;
 }
 
 /** systemd unit name (no .service suffix). e.g. `nanoclaw-ab12cd34`. */
 export function getSystemdUnit(projectRoot?: string): string {
-  return `nanoclaw-${getInstallSlug(projectRoot)}`;
+  return `${SYSTEMD_UNIT_PREFIX}${getInstallSlug(projectRoot)}`;
 }
 
 /** Docker image base (no tag). e.g. `nanoclaw-agent-ab12cd34`. */

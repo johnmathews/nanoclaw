@@ -30,7 +30,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 
-import { getLaunchdLabel, getSystemdUnit } from '../src/install-slug.js';
+import { getLaunchdLabel, getSystemdUnit, LAUNCHD_LABEL_PREFIX, SYSTEMD_UNIT_PREFIX } from '../src/install-slug.js';
 import { log } from '../src/log.js';
 
 const UNHEALTHY_RUNS_THRESHOLD = 10;
@@ -136,7 +136,7 @@ function cleanupLaunchdPeers(projectRoot: string): PeerCleanupResult {
     if (label === ownLabel) continue;
 
     const missingTarget = deadLaunchdTarget(plistPath);
-    if (missingTarget || (isSetupName(label, 'com.nanoclaw-v2-') && launchdStartsEntry(plistPath, entry))) {
+    if (missingTarget || (isSetupName(label, LAUNCHD_LABEL_PREFIX) && launchdStartsEntry(plistPath, entry))) {
       reapPeer(
         result,
         { label, configPath: plistPath },
@@ -238,7 +238,7 @@ function cleanupSystemdPeers(projectRoot: string): PeerCleanupResult {
 
     const unitPath = path.join(unitDir, `${unit}.service`);
     const missingTarget = deadSystemdTarget(unitPath, unit);
-    if (missingTarget || (isSetupName(unit, 'nanoclaw-v2-') && systemdStartsEntry(unitPath, unit, entry))) {
+    if (missingTarget || (isSetupName(unit, SYSTEMD_UNIT_PREFIX) && systemdStartsEntry(unitPath, unit, entry))) {
       reapPeer(
         result,
         { label: unit, configPath: unitPath, dropIns: `${unitPath}.d` },

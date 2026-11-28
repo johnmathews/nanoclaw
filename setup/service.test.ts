@@ -127,7 +127,7 @@ describe('install id in the service environment', () => {
 
   it('gives the launchd host the id its label uses', () => {
     process.env.NANOCLAW_INSTALL_ID = 'prod-eks_1';
-    expect(plist()).toContain('<string>com.nanoclaw-v2-prod-eks_1</string>');
+    expect(plist()).toContain('<string>com.nanoclaw-prod-eks_1</string>');
     expect(plist()).toContain('<key>NANOCLAW_INSTALL_ID</key>\n        <string>prod-eks_1</string>');
   });
 
