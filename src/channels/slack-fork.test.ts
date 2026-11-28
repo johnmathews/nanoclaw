@@ -103,8 +103,7 @@ describe('working indicator: 👀 on the user message in unthreaded chats', () =
   function bridgeWorkingReaction() {
     createSlackBridge();
     const opts = createChatSdkBridge.mock.calls.at(-1)?.[0] as
-      | { workingReaction?: { emoji: string; isMarkable?: (id: string) => boolean } }
-      | undefined;
+      { workingReaction?: { emoji: string; isMarkable?: (id: string) => boolean } } | undefined;
     return opts?.workingReaction;
   }
 

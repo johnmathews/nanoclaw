@@ -669,12 +669,7 @@ async function failDelivery(
  * outside: the agent "remembered" sending something the user never got, with
  * nothing anywhere to contradict it.
  */
-async function markFailed(
-  msg: OutboundMessage,
-  session: Session,
-  agentGroup: AgentGroup,
-  err: unknown,
-): Promise<void> {
+async function markFailed(msg: OutboundMessage, session: Session, agentGroup: AgentGroup, err: unknown): Promise<void> {
   /* eslint-disable no-catch-all/no-catch-all -- a surfacing failure must not mask the delivery failure */
   try {
     await withExistingMailboxSession(agentGroup.id, session.id, (mailbox) => mailbox.markDeliveryFailed(msg.id));
@@ -723,7 +718,9 @@ function parkOverdueDelivery(
       sessionId: session.id,
       giveUpMs: OVERDUE_GIVE_UP_MS,
     });
-    void markFailed(msg, session, agentGroup, new Error('the send never settled')).finally(() => unparkDelivery(session.id, msg.id));
+    void markFailed(msg, session, agentGroup, new Error('the send never settled')).finally(() =>
+      unparkDelivery(session.id, msg.id),
+    );
   }, OVERDUE_GIVE_UP_MS);
   giveUp.unref();
 

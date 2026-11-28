@@ -120,8 +120,7 @@ export interface Cursor {
 
 export function getCursor(db: Database.Database, scope: string): Cursor {
   const row = db.prepare('SELECT seq, mtime FROM index_cursors WHERE scope = ?').get(scope) as
-    | { seq: number | null; mtime: number | null }
-    | undefined;
+    { seq: number | null; mtime: number | null } | undefined;
   return { seq: row?.seq ?? null, mtime: row?.mtime ?? null };
 }
 
